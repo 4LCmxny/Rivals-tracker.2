@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Roblox Rivals Tracker</title>
+
+<style>
+body {
+    font-family: Arial;
+    background: #0f172a;
+    color: white;
+    text-align: center;
+}
+
+h1 {
+    color: #38bdf8;
+}
+
+.section {
+    background: #1e293b;
+    margin: 20px auto;
+    padding: 20px;
+    width: 80%;
+    border-radius: 12px;
+}
+
+.player {
+    padding: 10px;
+    margin: 5px;
+    background: #334155;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.player:hover {
+    background: #475569;
+}
+
+#profile {
+    display: none;
+}
+
+button {
+    padding: 10px 20px;
+    margin: 10px;
+    border: none;
+    border-radius: 8px;
+    background: #38bdf8;
+    cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🔥 Roblox Rivals Tracker</h1>
+
+<div id="leaderboards">
+
+<div class="section">
+<h2>🏆 Top 5 Win Streak</h2>
+<div id="winstreak"></div>
+</div>
+
+<div class="section">
+<h2>⭐ Top 5 Highest Level</h2>
+<div id="level"></div>
+</div>
+
+<div class="section">
+<h2>🥇 Top 5 Most Wins</h2>
+<div id="wins"></div>
+</div>
+
+<div class="section">
+<h2>💀 Top 5 Eliminations</h2>
+<div id="kills"></div>
+</div>
+
+</div>
+
+<div id="profile">
+<button onclick="goBack()">⬅ Back</button>
+<h2 id="pName"></h2>
+<p id="pStats"></p>
+</div>
+
+<script>
+const players = [
+{ name: "monkeyrobbo", winstreak: 200, level: 127, wins: 900, kills: 5000, rank: "Gold 2" },
+{ name: "levim97871", winstreak: 50, level: 141, wins: 551, kills: 2000, rank: "Silver 3" },
+{ name: "proplayer1", winstreak: 300, level: 200, wins: 1200, kills: 8000, rank: "Onyx 1" },
+{ name: "sweatgod", winstreak: 180, level: 175, wins: 1100, kills: 7000, rank: "Diamond 3" },
+{ name: "tryhard", winstreak: 150, level: 160, wins: 1000, kills: 6500, rank: "Platinum 2" },
+{ name: "aimbotlol", winstreak: 120, level: 140, wins: 800, kills: 6000, rank: "Gold 3" }
+];
+
+function showList(id, list) {
+    const div = document.getElementById(id);
+    div.innerHTML = "";
+
+    list.slice(0,5).forEach(p => {
+        div.innerHTML += `
+        <div class="player" onclick="openProfile('${p.name}')">
+            ${p.name} | Rank: ${p.rank}
+        </div>`;
+    });
+}
+
+showList("winstreak", [...players].sort((a,b)=>b.winstreak-a.winstreak));
+showList("level", [...players].sort((a,b)=>b.level-a.level));
+showList("wins", [...players].sort((a,b)=>b.wins-a.wins));
+showList("kills", [...players].sort((a,b)=>b.kills-a.kills));
+
+function openProfile(name) {
+    const p = players.find(x => x.name === name);
+
+    document.getElementById("leaderboards").style.display = "none";
+    document.getElementById("profile").style.display = "block";
+
+    document.getElementById("pName").innerText = p.name;
+    document.getElementById("pStats").innerHTML = `
+    Rank: ${p.rank}<br>
+    Level: ${p.level}<br>
+    Wins: ${p.wins}<br>
+    Eliminations: ${p.kills}<br>
+    Win Streak: ${p.winstreak}
+    `;
+}
+
+function goBack() {
+    document.getElementById("leaderboards").style.display = "block";
+    document.getElementById("profile").style.display = "none";
+}
+</script>
+
+</body>
+</html>
